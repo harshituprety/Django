@@ -1,0 +1,16 @@
+{% extends "base.html" %} {% block content %} {% if xyz %}
+<table border="2">
+  <tr>
+    <td>S.no</td>
+    <td>Name</td>
+    <td>Age</td>
+  </tr>
+  {% for i in xyz %}
+  <tr>
+    <td>{{...}}</td>
+    <td>{{xyz.name}}</td>
+    <td>{{xyz.age}}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %} {%endblock%}

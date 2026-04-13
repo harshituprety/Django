@@ -1,0 +1,4 @@
+.env
+settings.py
+db.sqlite3
+_pycache_

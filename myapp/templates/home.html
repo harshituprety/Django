@@ -1,0 +1,30 @@
+{% extends "base.html" %} {% block title %}
+  <title>Home</title>
+  {% endblock %} {% block hero %} Hero Section {% endblock %} {% block content %}
+<h1>This is homepage</h1>
+{{name | lower}} <br /><br />
+{{city | upper}} <br /><br />
+{{country | wordcount}} <br /><br />
+{{place | title}} <br /><br />
+{{place | capfirst}} <br /><br />
+{% comment %} <pre>
+  {{name | center:'19'}}
+</pre>
+<pre>
+  {{city | ljust:'19'}}
+</pre>
+<pre>
+  {{country | rjust:'19'}}
+</pre>
+<pre>
+  {{place | length}}
+</pre>
+<pre>
+  {{place|truncate:5}}
+</pre> {% endcomment %}
+
+{% endblock %}
+<br /><br />
+{% block footer %} Footer {% endblock %} {% comment %}
+<script src="{%static 'js/script.js'%}"></script>
+{% endcomment %}

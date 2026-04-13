@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block content %}
+{% if msg %}
+<p style="color: red">{{ msg }}</p>
+{% endif %}
+
+<body>
+  <div class="container mt-5">
+    <div class="p-4 border-primary rounded-4 shadow-sm">
+      <h2 class="mb-4">Registration Form</h2>
+
+      <form
+        action="{%url 'reg_data'%}"
+        method="post"
+        enctype="multipart/form-data"
+      >
+        {% csrf_token %}
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              class="form-control"
+              placeholder="Enter name"
+              required
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              class="form-control"
+              placeholder="Enter email"
+              required
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label for="phone" class="form-label">Phone</label>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              class="form-control"
+              placeholder="Enter phone number"
+              required
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              class="form-control"
+              placeholder="Enter password"
+              required
+            />
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="password" class="form-label">Confirm</label>
+            <input
+              id="confirm"
+              name="confirm"
+              type="password"
+              class="form-control"
+              placeholder="Confirm password"
+              required
+            />
+          </div>
+
+          <!-- <div class="col-md-6 mb-3">
+            <label for="url" class="form-label">Website</label>
+            <input id="url" name="website" type="url" class="form-control" placeholder="https://example.com">
+          </div> -->
+
+          <div class="col-md-6 mb-3">
+            <label for="search" class="form-label">Search</label>
+            <input
+              id="search"
+              name="search"
+              type="search"
+              class="form-control"
+              placeholder="Search..."
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label for="qualification" class="form-label">Qualification</label>
+            <select
+              id="qualification"
+              name="qualification"
+              class="form-select"
+              required
+            >
+              <option selected disabled>Select</option>
+              <option value="btech">BTech</option>
+              <option value="bca">BCA</option>
+              <option value="bcom">BCom</option>
+            </select>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label d-block">Gender</label>
+            <div class="form-check">
+              <input
+                id="male"
+                class="form-check-input"
+                type="radio"
+                name="gender"
+                value="male"
+                required
+              />
+              <label for="male" class="form-check-label">Male</label>
+            </div>
+            <div class="form-check">
+              <input
+                id="female"
+                class="form-check-input"
+                type="radio"
+                name="gender"
+                value="female"
+              />
+              <label for="female" class="form-check-label">Female</label>
+            </div>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label for="file" class="form-label">File Upload</label>
+            <input
+              id="file"
+              name="file"
+              class="form-control"
+              type="file"
+              accept=".pdf"
+            />
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label for="image" class="form-label">Image Upload</label>
+            <input
+              id="image"
+              name="image"
+              class="form-control"
+              type="file"
+              accept=".jpeg,.png"
+            />
+          </div>
+
+          <div class="col-12 mt-3">
+            <button type="submit" class="btn btn-primary me-2" value="Register">
+              Submit
+            </button>
+            <button type="reset" class="btn btn-secondary">Reset</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+  {% endblock %}
+</body>
